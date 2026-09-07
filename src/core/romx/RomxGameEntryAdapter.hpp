@@ -92,10 +92,12 @@ public:
         const GameEntry& entry, const std::string& sourcePath,
         std::string* error = nullptr);
 
-    /// Writes every recognized native 3DS save candidate into an existing
-    /// ROMX container.  Native ROM paths are rejected; this API never creates
-    /// a ROMX container.  Each candidate is a separate SAVE object so
-    /// multiple folder saves remain independently selectable in the frontend.
+    /// Writes native 3DS save candidates that match the existing ROMX SAVE
+    /// layout into an existing ROMX container.  Native ROM paths are rejected;
+    /// this API never creates a ROMX container.  A broad Azahar SD root is
+    /// filtered by logical scope and ExtData ID, so SaveDataFiler and
+    /// canonical Citra representations of one ExtData are not emitted as
+    /// separate objects.
     static SyncResult writeLocalSavesToRomx(
         const GameEntry& entry, const std::string& sourcePath,
         std::string* outputPath = nullptr, uint32_t* writtenCount = nullptr,

@@ -50,6 +50,28 @@ target_include_directories(romx_three_ds_path_tests PRIVATE
     "${BOREALIS_DIR}/lib/extern/fmt/include")
 add_test(NAME romx.three-ds-paths COMMAND romx_three_ds_path_tests)
 
+add_executable(romx_save_export_tests
+    RomxSaveExportTest.cpp
+    ../RomxSaveExport.cpp
+    ../RomxError.cpp
+    ../RomxSavePaths.cpp
+    "${BOREALIS_DIR}/lib/core/geometry.cpp"
+    "${BOREALIS_DIR}/lib/extern/nanovg/nanovg.c")
+target_compile_features(romx_save_export_tests PRIVATE cxx_std_17)
+target_compile_definitions(romx_save_export_tests PRIVATE
+    __GLFW__ BOREALIS_USE_OPENGL FMT_HEADER_ONLY=1 BRLS_RESOURCES="./resources/")
+target_include_directories(romx_save_export_tests PRIVATE
+    "${GBASTATION_SOURCE_DIR}" "${GBASTATION_SOURCE_DIR}/src"
+    "${ROMX_SOURCE_DIR}/include"
+    "${BOREALIS_DIR}/include" "${BOREALIS_DIR}/include/borealis/extern"
+    "${BOREALIS_DIR}/include/borealis/extern/nanovg"
+    "${BOREALIS_DIR}/include/borealis/extern/tinyxml2"
+    "${BOREALIS_DIR}/lib/extern/fmt/include"
+    "${BOREALIS_DIR}/lib/extern/tweeny/include"
+    "${BOREALIS_DIR}/lib/extern/yoga")
+target_link_libraries(romx_save_export_tests PRIVATE ROMX::romx)
+add_test(NAME romx.save-export COMMAND romx_save_export_tests)
+
 add_executable(romx_save_restore_tests
     RomxSaveRestoreTest.cpp
     ../RomxSaveRestore.cpp)
